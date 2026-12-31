@@ -483,7 +483,8 @@
 2026001,Ahmad,Kelas 7,L'],{type:'text/csv'}));a.download='Template_Siswa.csv';a.click();}
     async function submitSiswa(e){e.preventDefault();const s={id:String(Date.now()),nis:document.getElementById('s-nis').value.trim(),nama:document.getElementById('s-nama').value.trim(),kelas:document.getElementById('s-kelas').value,jk:document.getElementById('s-jk').value};state.siswa.push(s);saveLocal();closeModal('modal-siswa');e.target.reset();renderAbsensi();renderAll();await postToServer('saveSiswa',s);}
     async function deleteSiswa(id){if(!confirm('Yakin hapus siswa ini? Data siswa di server juga akan dihapus.'))return;state.siswa=state.siswa.filter(s=>String(s.id)!==String(id));saveLocal();renderAbsensi();renderAll();await postToServer('deleteSiswa',{id});}
-    function importSiswaCSV(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async ev=>{const rec=[];ev.target.result.split(/?
+    function importSiswaCSV(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async ev=>{const rec=[];ev.target.result.split(/
+?
 /).forEach((l,i)=>{if(i===0&&l.toLowerCase().includes('nama'))return;const c=l.split(/[,;]/).map(x=>x.replace(/"/g,'').trim());if(c[1])rec.push({id:Date.now()+'_'+i,nis:c[0]||'',nama:c[1],kelas:c[2]||'Kelas 7',jk:c[3]||'L'});});state.siswa.push(...rec);saveLocal();renderAbsensi();renderAll();await postToServer('importSiswaBatch',{records:rec});};r.readAsText(f);}
     function sendWA(msg){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}
 
