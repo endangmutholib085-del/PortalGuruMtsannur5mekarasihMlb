@@ -1,0 +1,20 @@
+﻿{
+  "name": "Portal Guru & CBT - MTs Annur 5 Mekarasih",
+  "short_name": "MTs Annur 5",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1b3d",
+  "theme_color": "#0b1b3d",
+  "icons": [
+    {
+      "src": "https://drive.google.com/thumbnail?id=1QRH6LKQiUgcBEQTWXtL63h0NWbn2kc6x&sz=w192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://drive.google.com/thumbnail?id=1QRH6LKQiUgcBEQTWXtL63h0NWbn2kc6x&sz=w512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
